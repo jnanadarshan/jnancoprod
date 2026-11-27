@@ -245,3 +245,102 @@ a {
 .floating-header-share-li { background: #0a66c2; }
 .floating-header-share-fb { background: #0866ff; } /* Facebook's 2023 brand blue */
 .floating-header-share-x svg { height: 14px; }
+
+/* ---------- Floating JDNayak.com promo card (bottom right) ---------- */
+.jd-promo {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 900; /* below the floating header (1000) */
+    width: 280px;
+    padding: 8px;
+    background: var(--jd-glass-light);
+    -webkit-backdrop-filter: var(--jd-glass-blur);
+    backdrop-filter: var(--jd-glass-blur);
+    border: 1px solid var(--jd-glass-light-border);
+    border-radius: 20px;
+    box-shadow: 0 0.75rem 2.25rem rgba(39, 44, 49, 0.18);
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+}
+.jd-promo[hidden] { display: none; }
+.jd-promo.jd-promo-in {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+.jd-promo-link {
+    display: block;
+    color: var(--jd-text);
+    text-decoration: none;
+}
+.jd-promo-thumb {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 13px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease;
+}
+.jd-promo-link:hover .jd-promo-thumb {
+    transform: scale(1.02);
+}
+.jd-promo-text {
+    display: block;
+    padding: 10px 6px 4px;
+    font-family: var(--jd-font);
+    font-size: 1.35rem;
+    line-height: 1.4;
+    font-weight: 500;
+}
+.jd-promo-text strong {
+    color: var(--jd-primary);
+    font-weight: 700;
+}
+.jd-promo-close {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    cursor: pointer;
+    color: var(--jd-text);
+    background: #fff;
+    border: 1px solid var(--jd-glass-light-border);
+    border-radius: var(--jd-pill);
+    box-shadow: 0 2px 8px rgba(39, 44, 49, 0.18);
+}
+.jd-promo-close:hover {
+    color: #fff;
+    background: var(--jd-primary);
+    border-color: var(--jd-primary);
+}
+.jd-promo-close svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+}
+@media (max-width: 500px) {
+    .jd-promo {
+        right: 12px;
+        bottom: 12px;
+        width: 200px;
+        padding: 6px;
+        border-radius: 16px;
+    }
+    .jd-promo-thumb { border-radius: 11px; }
+    .jd-promo-text { font-size: 1.2rem; padding: 8px 4px 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .jd-promo, .jd-promo-thumb { transition: none; }
+}

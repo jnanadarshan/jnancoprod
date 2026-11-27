@@ -1,0 +1,29 @@
+<!-- Floating promo card for jdnayak.com (bottom right). Dismissal is remembered for 14 days. -->
+<aside class="jd-promo" id="jd-promo" aria-label="Visit JDNayak.com" hidden>
+    <button type="button" class="jd-promo-close" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <a class="jd-promo-link" href="https://jdnayak.com" target="_blank" rel="noopener">
+        <img class="jd-promo-thumb" src="{{ site.baseurl }}assets/images/jdnayak-thumb.jpg"
+             width="560" height="350" loading="lazy" alt="Snapshot of the JDNayak.com homepage" />
+        <span class="jd-promo-text">Exciting articles on AI &amp; Semiconductors on <strong>JDNayak.com</strong></span>
+    </a>
+</aside>
+<script>
+(function () {
+    var KEY = 'jdPromoDismissedAt', DAYS = 14;
+    var el = document.getElementById('jd-promo');
+    if (!el) return;
+    try {
+        var t = parseInt(localStorage.getItem(KEY), 10);
+        if (t && Date.now() - t < DAYS * 864e5) return;
+    } catch (e) { /* storage blocked: just show it */ }
+    el.hidden = false;
+    setTimeout(function () { el.classList.add('jd-promo-in'); }, 1200);
+    el.querySelector('.jd-promo-close').addEventListener('click', function () {
+        el.classList.remove('jd-promo-in');
+        setTimeout(function () { el.hidden = true; }, 300);
+        try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+    });
+})();
+</script>
