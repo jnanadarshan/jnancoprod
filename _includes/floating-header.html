@@ -11,16 +11,16 @@
     <div class="floating-header-title">{{ page.title }}</div>
     <div class="floating-header-share">
         <div class="floating-header-share-label">Share this {% include point.html %}</div>
-        <a class="floating-header-share-tw" href="https://twitter.com/share?text={{ page.title | url_encode }}&amp;url={{ site.production_url }}{{ page.url }}"
-            onclick="window.open(this.href, 'share-twitter', 'width=550,height=235');return false;">
-            {% include twitter.html %}
+        <a class="floating-header-share-x" href="https://x.com/intent/post?text={{ page.title | url_encode }}&amp;url={{ site.production_url | append: page.url | url_encode }}"
+            onclick="window.open(this.href, 'share-x', 'width=550,height=420');return false;" aria-label="Share on X">
+            {% include x.html %}
         </a>
         <a class="floating-header-share-fb" href="https://www.facebook.com/sharer/sharer.php?u={{ site.production_url }}{{ page.url}}"
             onclick="window.open(this.href, 'share-facebook','width=580,height=296');return false;">
             {% include facebook.html %}
         </a>
-        <a class="floating-header-share-tw" href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.title | url_encode }}&amp;url={{ site.production_url }}{{ page.url }}"
-            onclick="window.open(this.href, 'share-twitter', 'width=550,height=235');return false;">
+        <a class="floating-header-share-li" href="https://www.linkedin.com/sharing/share-offsite/?url={{ site.production_url | append: page.url | url_encode }}"
+            onclick="window.open(this.href, 'share-linkedin', 'width=550,height=550');return false;" aria-label="Share on LinkedIn">
             {% include linkedin.html %}
         </a>
     </div>

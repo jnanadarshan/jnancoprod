@@ -233,3 +233,14 @@ a {
 .post-full-content blockquote {
     border-left-color: var(--jd-primary);
 }
+
+/* ---------- X (formerly Twitter) and LinkedIn share buttons ---------- */
+.floating-header-share-x,
+.floating-header-share-li {
+    color: #fff;
+    text-align: center;
+    transition: all 500ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+.floating-header-share-x  { background: #000; }
+.floating-header-share-li { background: #0a66c2; }
+.floating-header-share-x svg { height: 14px; }
