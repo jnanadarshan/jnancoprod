@@ -243,4 +243,5 @@ a {
 }
 .floating-header-share-x  { background: #000; }
 .floating-header-share-li { background: #0a66c2; }
+.floating-header-share-fb { background: #0866ff; } /* Facebook's 2023 brand blue */
 .floating-header-share-x svg { height: 14px; }
