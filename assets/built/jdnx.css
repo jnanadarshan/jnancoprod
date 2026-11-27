@@ -1,0 +1,234 @@
+/*
+ * jdnx.css: light-touch overrides that align jnan.co with jdnayak.com.
+ * Loaded after screen.css / screen.edited.css; hand-written, no build step.
+ * Tokens mirror jdnayak.com: Inter, primary blue, frosted glass, pill shapes.
+ */
+:root {
+    --jd-primary: rgb(1 97 239);
+    --jd-secondary: rgb(1 84 207);
+    --jd-text: rgb(16 16 16);
+    --jd-font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --jd-glass-blur: blur(24px) saturate(1.5);
+    --jd-glass-light: rgba(255, 255, 255, 0.6);
+    --jd-glass-light-border: rgba(229, 231, 235, 0.6);
+    --jd-glass-dark: rgba(255, 255, 255, 0.12);
+    --jd-glass-dark-border: rgba(255, 255, 255, 0.22);
+    --jd-shadow: 0 0.375rem 1.5rem rgba(140, 152, 164, 0.18);
+    --jd-radius: 16px;
+    --jd-pill: 9999px;
+}
+
+/* ---------- Typography: Inter everywhere, like jdnayak.com ---------- */
+body,
+.post-card-excerpt,
+.post-full-content,
+.post-full-content h5,
+.post-full-content h6,
+.post-full-content table,
+.site-header-content .author-meta,
+.subscribe-overlay-description,
+.pagination {
+    font-family: var(--jd-font);
+}
+.post-full-content {
+    font-size: 1.9rem;
+    line-height: 1.7em;
+    color: var(--jd-text);
+}
+.post-full-title,
+.post-card-title,
+.site-title {
+    letter-spacing: -0.02em;
+}
+
+/* ---------- Primary colour ---------- */
+a {
+    color: var(--jd-primary);
+}
+.post-full-content a {
+    color: var(--jd-primary);
+    box-shadow: none;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+.post-full-content a:hover {
+    color: var(--jd-secondary);
+}
+.pagination a,
+.newer-posts:hover,
+.older-posts:hover {
+    color: var(--jd-primary);
+}
+.progress::-webkit-progress-value { background-color: var(--jd-primary); }
+.progress::-moz-progress-bar      { background-color: var(--jd-primary); }
+.progress { color: var(--jd-primary); }
+
+/* ---------- Site nav: frosted glass pill over the dark/cover header ---------- */
+.site-nav .nav {
+    margin-left: 0;
+    padding: 0 6px;
+    background: var(--jd-glass-dark);
+    -webkit-backdrop-filter: var(--jd-glass-blur);
+    backdrop-filter: var(--jd-glass-blur);
+    border: 1px solid var(--jd-glass-dark-border);
+    border-radius: var(--jd-pill);
+}
+.site-nav .nav li a {
+    padding: 9px 14px;
+    border-radius: var(--jd-pill);
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+.site-nav .nav li a:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.14);
+}
+.social-link {
+    border-radius: var(--jd-pill);
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+.social-link:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+/* ---------- Floating header (post pages, on scroll): frosted glass pill ---------- */
+.floating-header {
+    top: 12px;
+    right: 16px;
+    left: 16px;
+    margin: 0 auto;
+    max-width: 1040px;
+    height: 56px;
+    overflow: hidden;
+    background: var(--jd-glass-light);
+    -webkit-backdrop-filter: var(--jd-glass-blur);
+    backdrop-filter: var(--jd-glass-blur);
+    border: 1px solid var(--jd-glass-light-border);
+    border-radius: var(--jd-pill);
+    box-shadow: var(--jd-shadow);
+    transform: translate3d(0, -150%, 0);
+}
+.floating-active {
+    transform: translate3d(0, 0, 0);
+}
+.floating-header .progress {
+    bottom: 0;
+}
+@media (max-width: 500px) {
+    .floating-header {
+        top: 8px;
+        right: 8px;
+        left: 8px;
+        height: 50px;
+    }
+}
+
+/* ---------- Cards: softer, rounder ---------- */
+.post-card,
+.read-next-card {
+    border-radius: var(--jd-radius);
+}
+.post-card {
+    box-shadow: var(--jd-shadow);
+}
+.post-card:hover {
+    box-shadow: 0 0.75rem 2rem rgba(140, 152, 164, 0.28);
+}
+.post-full-image,
+.post-full-content pre,
+.post-full-content img {
+    border-radius: var(--jd-radius);
+}
+
+/* ---------- Pill-shaped buttons and chips ---------- */
+.author-card-button,
+.read-next-card-footer a,
+.newer-posts,
+.older-posts,
+.subscribe-button,
+.subscribe-form button,
+.subscribe-form .subscribe-email {
+    border-radius: var(--jd-pill);
+}
+.author-card-button:hover {
+    color: #fff;
+    border-color: var(--jd-primary);
+    background: var(--jd-primary);
+}
+.read-next-card-footer a {
+    display: inline-block;
+    padding: 8px 18px;
+    background: var(--jd-glass-dark);
+    -webkit-backdrop-filter: var(--jd-glass-blur);
+    backdrop-filter: var(--jd-glass-blur);
+    border: 1px solid var(--jd-glass-dark-border);
+}
+.subscribe-form button {
+    background: var(--jd-primary);
+    border: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+.subscribe-form button:hover {
+    background: var(--jd-secondary);
+}
+
+/* ---------- Fixes for the pill floating header and mobile ---------- */
+/* Share buttons: round, inset chips instead of full-height blocks the pill curve clips. */
+.floating-header-share {
+    gap: 6px;
+    padding-right: 10px;
+}
+.floating-header-share a {
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    border-radius: var(--jd-pill);
+}
+.floating-header-logo {
+    margin-left: 24px;
+}
+/* Progress bar: inset so the rounded ends don't cut it. */
+.floating-header .progress {
+    left: 28px;
+    right: auto;
+    width: calc(100% - 56px);
+    border-radius: 2px;
+}
+/* Narrow screens: the nav scrolls sideways, so a single pill would always look cut off.
+   Keep the pill hover on each link and drop the container pill. */
+@media (max-width: 700px) {
+    .site-nav .nav {
+        margin-left: -12px;
+        padding: 0;
+        background: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        border: 0;
+    }
+}
+/* Phones: the long site name crowds out the post title, so show the title only. */
+@media (max-width: 500px) {
+    .floating-header-logo,
+    .floating-header-divider {
+        display: none;
+    }
+    .floating-header-title {
+        margin-left: 20px;
+    }
+    .floating-header-share a {
+        width: 32px;
+        height: 32px;
+        line-height: 32px;
+    }
+}
+
+/* ---------- Remaining Casper light-blue accents -> primary ---------- */
+.post-full-meta-date,
+.post-full-content h5,
+.footnote-backref {
+    color: var(--jd-primary);
+}
+.post-full-content blockquote {
+    border-left-color: var(--jd-primary);
+}
