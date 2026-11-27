@@ -1,6 +1,8 @@
-name: BuildandPush_jnan.co_s3
+name: Build and deploy jnan.co to GitHub Pages
 
-# Build the Jekyll site and sync it to S3 on every push to master.
+# Built in Actions (not GitHub's branch builder) because the site relies on
+# custom generators in _plugins/, which the branch builder's safe mode skips.
+# The custom domain (jnan.co) is set in Settings -> Pages, not by a CNAME file.
 on:
   push:
     branches: [ master ]
@@ -8,17 +10,18 @@ on:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
-# Never run two deploys at once; a newer push supersedes a queued one.
+# One deploy at a time; let an in-flight deploy finish rather than cancel it.
 concurrency:
-  group: deploy-s3
+  group: pages
   cancel-in-progress: false
 
 jobs:
-  jekyll:
-    name: Build and deploy Jekyll site
+  build:
+    name: Build Jekyll site
     runs-on: ubuntu-latest
-
     steps:
     - name: Checkout
       uses: actions/checkout@v7
@@ -29,17 +32,29 @@ jobs:
         ruby-version: '3.3'
         bundler-cache: true   # bundle install from Gemfile.lock, cached between runs
 
+    - name: Configure Pages
+      uses: actions/configure-pages@v6
+
+    # baseurl stays "/" from _config.yml: templates build paths as
+    # "{{ site.baseurl }}assets/...", and jnan.co serves from the root.
     - name: Build
       run: bundle exec jekyll build
       env:
         JEKYLL_ENV: production
 
-    - name: Configure AWS credentials
-      uses: aws-actions/configure-aws-credentials@v6
+    - name: Upload Pages artifact
+      uses: actions/upload-pages-artifact@v5
       with:
-        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-        aws-region: ap-south-1
+        path: _site
 
-    - name: Sync output to S3
-      run: aws s3 sync ./_site/ s3://jnan.co --delete
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+    - name: Deploy
+      id: deployment
+      uses: actions/deploy-pages@v5
