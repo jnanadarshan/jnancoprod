@@ -214,6 +214,7 @@ a {
         display: none;
     }
     .floating-header-title {
+        visibility: visible; /* Casper hides it below 800px; we hid the logo instead */
         margin-left: 20px;
     }
     .floating-header-share a {
