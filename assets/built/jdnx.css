@@ -254,7 +254,7 @@ a {
     z-index: 900; /* below the floating header (1000) */
     width: 280px;
     padding: 8px;
-    background: var(--jd-glass-light);
+    background: rgba(255, 255, 255, 0.88); /* opaque enough to stay legible over the dark footer */
     -webkit-backdrop-filter: var(--jd-glass-blur);
     backdrop-filter: var(--jd-glass-blur);
     border: 1px solid var(--jd-glass-light-border);
@@ -332,7 +332,7 @@ a {
 }
 @media (max-width: 500px) {
     .jd-promo {
-        right: 12px;
+        right: 18px;
         bottom: 12px;
         width: 200px;
         padding: 6px;
@@ -340,6 +340,9 @@ a {
     }
     .jd-promo-thumb { border-radius: 11px; }
     .jd-promo-text { font-size: 1.2rem; padding: 8px 4px 2px; }
+    .jd-promo-close { width: 32px; height: 32px; top: -12px; right: -8px; }
+    /* 2. While the card is open, leave room under the footer so it never hides it */
+    .jd-promo-open .site-footer { padding-bottom: 220px; }
 }
 @media (prefers-reduced-motion: reduce) {
     .jd-promo, .jd-promo-thumb { transition: none; }

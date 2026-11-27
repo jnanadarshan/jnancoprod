@@ -19,9 +19,11 @@
         if (t && Date.now() - t < DAYS * 864e5) return;
     } catch (e) { /* storage blocked: just show it */ }
     el.hidden = false;
+    document.documentElement.classList.add('jd-promo-open');
     setTimeout(function () { el.classList.add('jd-promo-in'); }, 1200);
     el.querySelector('.jd-promo-close').addEventListener('click', function () {
         el.classList.remove('jd-promo-in');
+        document.documentElement.classList.remove('jd-promo-open');
         setTimeout(function () { el.hidden = true; }, 300);
         try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
     });
