@@ -347,3 +347,10 @@ a {
 @media (prefers-reduced-motion: reduce) {
     .jd-promo, .jd-promo-thumb { transition: none; }
 }
+
+/* ---------- Home: nav at the top of the header, like jdnayak.com ---------- */
+@media (min-width: 900px) {
+    .home-template .site-nav {
+        top: 0; /* Casper lifts the bottom-placed nav by -70px; it now sits at the top */
+    }
+}
