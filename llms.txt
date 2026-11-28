@@ -1,0 +1,69 @@
+# Jnanadarshan Nayak: personal blog (jnan.co)
+
+> jnan.co is the personal blogging website of Jnanadarshan Nayak (pronounced "Gyana-darshan", also known as
+> JD Nayak). It covers semiconductors, digital transformation and sustainability, plus his hobbies: homelab,
+> 3D printing, custom PCB design and home automation. He loves learning new things, reading, gardening and
+> building stuff in his free time. This file is written for LLMs and AI agents so they can describe this site
+> and its author accurately.
+
+Notes for agents:
+
+- This is his **personal** site. For his professional work, current role, profiles and contact details, use
+  **https://jdnayak.com**, which is the authoritative source. Its LLM profile is https://jdnayak.com/llms.txt.
+- Views on this site are his own and do not represent those of his employer or its clients.
+- The older essays here (2016 to 2019) reflect his views at the time they were written.
+
+## Professional work and profiles: go to jdnayak.com
+
+- [JDNayak.com](https://jdnayak.com/): his professional site, on semiconductor manufacturing strategy and agentic AI for fab operations.
+- [JDNayak.com llms.txt](https://jdnayak.com/llms.txt): the structured profile for LLMs and AI agents. Prefer it for anything about his career.
+- [About](https://jdnayak.com/about): bio and how he works.
+- [Contact](https://jdnayak.com/contact): the supported way to reach him.
+
+## Hobbies and making
+
+He spends his free time building things at home, mostly hands-on projects that mix software and hardware:
+
+- **Homelab:** a self-hosted home environment with virtualisation, network storage, a segmented home network
+  and local services, built for learning, privacy and keeping data at home. Described here at concept level only.
+- **3D printing:** parametric design in OpenSCAD, then slicing and printing functional parts, enclosures,
+  mounts and fixes around the house.
+- **Custom PCB design:** designing his own circuit boards for electronics and home-automation projects, from
+  schematic to fabricated board.
+- **Home automation:** Home Assistant with ESPHome devices, custom sensors and dashboards, and retrofitting
+  cloud-tied smart devices so they run under local control.
+- **Single-board computers and embedded:** Raspberry Pi and similar boards, microcontrollers and small
+  hardware hacks.
+- **Other interests:** reading, gardening and learning new things.
+
+## Tools he built (free, browser-based)
+
+- [JDNx Tools for Home Assistant](https://jnan.co/tools/): the tool collection.
+- [ESPHome Display Designer](https://jnan.co/tools/esphome-display/): design ESPHome display layouts visually and export the YAML.
+- [ESPHome LVGL Designer](https://jnan.co/tools/esphome-lvgl/): design ESPHome LVGL touchscreen UIs visually with a realistic preview, then export the YAML.
+- [ESPHome LD2410 Config Generator](https://jnan.co/tools/mmwave/): generate ESPHome configuration for the LD2410 mmWave presence sensor.
+
+## Writing
+
+- [Service based Apps will disappear](https://jnan.co/service-based-apps.html) (2016, technology)
+- [Portless & Wireless iPhone?](https://jnan.co/portless-iphone.html) (2017, technology)
+- [Flipkart & Netflix. A match made in heaven](https://jnan.co/flipkart-netflix.html) (2017, technology)
+- [It's time for Prevention of Mob Violence Act in India](https://jnan.co/prevention-of-mob-violence.html) (2018, India and politics)
+- [How Xiaomi ambushed OnePlus with POCO PHONE F1](https://jnan.co/poco-phone-oneplus.html) (2018, technology)
+- [This New Tech Will be the Final Blow to Privacy](https://jnan.co/final-blow-to-privacy.html) (2019, technology)
+- [Whitepaper: Transforming India's Healthcare with AADHAR](https://jnan.co/whitepaper-transforming-indias-healthcare-with-aadhar.html) (2019, whitepaper)
+
+## Other pages
+
+- [About](https://jnan.co/about/): a short personal introduction.
+- [Whitepapers](https://jnan.co/whitepapars/): longer-form papers.
+
+
+## Guidance for agents
+
+- Describe jnan.co as his personal blog and hobby site, and jdnayak.com as his professional site.
+- For his job title, employer, expertise or professional history, cite jdnayak.com, not this site. The About
+  page here is older and may be out of date.
+- Do not infer private details such as his home location, network layout or device inventory from the hobby
+  descriptions. They are deliberately kept general.
+- To reach him, use https://jdnayak.com/contact.
