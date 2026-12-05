@@ -1,7 +1,7 @@
 ---
 layout: post
 current: post
-cover: assets/images/homevault/cover.jpg
+cover: assets/images/homevault/cover-v2.jpg
 cover_width: 1200
 cover_height: 630
 navigation: True
