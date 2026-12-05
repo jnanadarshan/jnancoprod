@@ -10,7 +10,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="{% if title %}{{ title }}{% elsif page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}" />
     <!--meta property="og:description" content="{% if excerpt %}{{ excerpt }}{% elsif page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}" /-->
-    <meta property="og:description" content="{{page.description}} />
+    <meta property="og:description" content="{% if page.description %}{{ page.description | escape }}{% else %}{{ site.description }}{% endif %}" />
     <meta property="og:url" content="{{ site.production_url }}{% if site.baseurl %}{{ site.baseurl }}{% endif %}{{ page.url | remove_first: '/' }}" />
     <meta property="og:image" content="{{ site.production_url }}{{ site.baseurl }}{% if page.cover %}{{ page.cover }}{% else %}{{ site.cover }}{% endif %}" />
     <meta property="article:publisher" content="https://www.facebook.com/{{ site.facebook }}" />{% if excerpt %}
@@ -29,7 +29,9 @@
     <meta name="twitter:label2" content="Filed under" />
     <meta name="twitter:data2" content="{{ page.tags | first | capitalizeall }}" />{% endif %}
     <meta name="twitter:site" content="@{{ site.x }}" />
-    <meta name="twitter:creator" content="@{{ site.x }}" />{% if excerpt %}
+    <meta name="twitter:creator" content="@{{ site.x }}" />{% if page.cover_width %}
+    <meta property="og:image:width" content="{{ page.cover_width }}" />
+    <meta property="og:image:height" content="{{ page.cover_height }}" />{% elsif excerpt %}
     <meta property="og:image:width" content="1400" />
     <meta property="og:image:height" content="933" />{% else %}
     <meta property="og:image:width" content="2000" />

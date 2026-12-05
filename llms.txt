@@ -45,6 +45,7 @@ He spends his free time building things at home, mostly hands-on projects that m
 
 ## Writing
 
+- [Introducing HomeVault](https://jnan.co/introducing-homevault.html) (2026, technology): his open source, self-hosted home inventory app.
 - [Service based Apps will disappear](https://jnan.co/service-based-apps.html) (2016, technology)
 - [Portless & Wireless iPhone?](https://jnan.co/portless-iphone.html) (2017, technology)
 - [Flipkart & Netflix. A match made in heaven](https://jnan.co/flipkart-netflix.html) (2017, technology)
