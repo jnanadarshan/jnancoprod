@@ -7,7 +7,7 @@ cover_height: 630
 navigation: True
 title: "Making Years of HomeLab Progress in Days"
 description: "How I built a complete status, backup, network and AI watch for my homelab in four days, on Cloudflare's free plan and a Home Assistant add-on, with an AI coding agent as my pair. What it does, how it fits together, and how you can start your own."
-date: 2026-12-10 23:30:00 +0530
+date: 2026-12-10 22:30:00 +0530
 tags: technology
 class: post-template
 subclass: 'post technology'
