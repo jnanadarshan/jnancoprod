@@ -121,7 +121,7 @@ The **Applications** page shows every app with its latest response time from out
 
 ![The Servers page: temperature, CPU, memory, disk, uptime and network gear](/assets/images/homelab-monitor/servers.jpg)
 
-The **Servers** page gives each machine its own tab with ring charts for temperature, CPU, memory, disk and availability, plus ping history, outages and restarts. The network gear sits underneath. The router is read over SNMP, a standard read-only protocol most routers support, for uptime, CPU, memory, internet traffic and the number of devices it can see.
+The **Servers** page gives each machine its own tab with ring charts for temperature, CPU, memory, disk and availability, plus ping history, outages and restarts. The network gear sits underneath. The router reports its uptime, CPU, memory, internet traffic and the number of devices it can see, read-only.
 
 ![The Jobs page: every backup job with 30 days of history](/assets/images/homelab-monitor/jobs.jpg)
 
@@ -138,7 +138,7 @@ On a phone, the site turns into a compact app with a tab bar at the bottom:
 Monitoring is pointless if you cannot recover. Every app on every Pi now has a nightly backup:
 
 1. The app's data and configuration are collected, stopping the container briefly where a consistent copy needs it.
-2. The archive is **encrypted at home**, before it leaves the house, with a key that lives in my password manager and on paper. Cloudflare only ever stores ciphertext.
+2. The archive is **encrypted at home**, before it leaves the house, with a key that is kept well away from both the servers and Cloudflare. Cloudflare only ever stores ciphertext.
 3. It is uploaded to R2, with a lifecycle rule that removes old copies.
 4. The script tells the backup monitor it succeeded, along with the size.
 
@@ -148,7 +148,7 @@ Every backup type was **restored** on the day it was set up, and the steps are w
 
 #### Net Watch: a Home Assistant add-on for the home network
 
-The apps and servers were the easy part. The network itself was a black box. Which devices are on it right now? Is that one new? Why does the camera in the porch keep dropping off?
+The apps and servers were the easy part. The network itself was a black box. Which devices are on it right now? Is that one new? Why does one of the cameras keep dropping off its app?
 
 Home Assistant runs all day on its own small computer and already sits at the centre of the house, so it became the collector. **Net Watch** is a custom add-on, a small container managed by Home Assistant, with its own page in the Home Assistant sidebar.
 
@@ -158,15 +158,15 @@ Home Assistant runs all day on its own small computer and already sits at the ce
 
 It builds its picture of the network from sources the devices already provide, without installing anything on them:
 
-* **The router's address table**, read over SNMP, shows which device holds which address.
-* **The access points' logs**, sent over syslog, show Wi-Fi joins, leaves and disconnects. A tiny script on each access point (they run OpenWrt) also sends a client summary every five minutes: signal strength and bytes sent and received.
+* **The router's address table**, read-only, shows which device holds which address.
+* **The access points' logs**, sent over syslog, show Wi-Fi joins, leaves and disconnects. A tiny script on each access point also sends a client summary every five minutes: signal strength and bytes sent and received.
 * **The router's own log**, for firewall detections.
 * **DHCP requests**, which carry each device's host name.
 * **Its own probes** across the home address ranges.
 
 From this it keeps a device list where I can give each device a name, tick it as known, add a note, and reserve its address. New devices are learned quietly for the first few days, then an unknown arrival is announced, with which Wi-Fi network and which access point it joined. It also flags a device uploading far more than its usual amount, and an address claimed by two devices. That is exactly the switch problem from Day 2, now caught automatically.
 
-There is a strict rule about what leaves the house: **names, counts and flags only.** Addresses, hardware IDs and Wi-Fi names stay inside Home Assistant. The report to Cloudflare carries "Garage camera, online, 2 reconnects", never the device's address. A test checks every report for anything that looks like an IP or MAC address and fails if it finds one. The add-on's own page is served only through Home Assistant's authenticated gateway and refuses requests from anywhere else.
+There is a strict rule about what leaves the house: **names, counts and flags only.** Addresses, hardware IDs and Wi-Fi names stay inside Home Assistant. The report to Cloudflare carries "Living room TV, online, 2 reconnects", never the device's address. A test checks every report for anything that looks like an IP or MAC address and fails if it finds one. The add-on's own page is served only through Home Assistant's authenticated gateway and refuses requests from anywhere else.
 
 ##### Internet quality
 
@@ -176,7 +176,7 @@ It also detects which line the house is on. My fibre connection fails over to a 
 
 ##### Cameras, and automatic investigation
 
-Some of my Wi-Fi cameras would occasionally show offline in their app. Pings are a poor check for cameras, which often ignore them. So Net Watch checks each camera once a minute at a lower level (ARP, which a device on the local network must answer), and confirms the reply comes from the camera's own hardware ID. It alerts when a camera stops answering for five minutes, when it comes back, when it drops and reconnects several times an hour, and when a camera that usually sends hundreds of megabytes an hour of video suddenly sends almost nothing while still answering.
+Some of my Wi-Fi cameras would occasionally show offline in their app. Pings are a poor check for cameras, which often ignore them. So Net Watch checks each camera once a minute at a lower level (ARP, which a device on the local network must answer), and confirms the reply comes from the camera's own hardware ID. It alerts within minutes when a camera stops answering, when it comes back, when it drops and reconnects several times an hour, and when a camera that usually sends hundreds of megabytes an hour of video suddenly sends almost nothing while still answering.
 
 The first evening produced "unstable" alerts for four cameras. The access point logs showed no camera disconnecting, so the alerts were most likely the monitor's own false alarms. Rather than me digging through logs each time, the system now does it: when something erratic happens, it opens a **case**, collects the evidence from the access points, the router and its own probes, and asks the AI model for a diagnosis. The case and diagnosis are saved for me to read later.
 
@@ -205,7 +205,7 @@ The **Facts used** tab shows exactly what the model saw, so I can always check i
 Two lessons from living with it:
 
 * **The model's severity is not perfectly steady.** The same facts have come back as "watch" one time and "warning" the next. That is why notifications are gated by code, not by the model alone.
-* **Noise must be dealt with at source.** My router reports routine firewall detections (pings from the internet that look unusual, and the like) all day long. At first each one became an alert. Now they are counted, summed in the digest, and only raised if a kind is new in the last 24 hours or the count at least doubles. Every concern also has **Resolved** and **Dismiss** buttons (for 7 days, 30 days or always), so I train the digest by using it.
+* **Noise must be dealt with at source.** My router reports routine firewall detections (pings from the internet that look unusual, and the like) all day long. At first each one became an alert. Now they are counted, summed in the digest, and only raised when the pattern changes noticeably. Every concern also has **Resolved** and **Dismiss** buttons (for 7 days, 30 days or always), so I train the digest by using it.
 
 #### Staying inside the free plan
 
@@ -227,7 +227,7 @@ All of this was **measured**, not guessed. The agent read the actual CPU time pe
 
 #### Container updates, gated on backups
 
-The final piece closes a loop. Each Docker server checks once a day, early in the morning after the backups have run, for newer images of its apps. On the Applications page, each stack can be set to **Update** (once) or **Auto** (every new image). The rules are conservative:
+The final piece closes a loop. Each Docker server checks once a day, after the backups have run, for newer images of its apps. On the Applications page, each stack can be set to **Update** (once) or **Auto** (every new image). The rules are conservative:
 
 * Nothing is updated on a server if its **last backup failed**.
 * An update that fails or leaves the container unhealthy **rolls back** to the previous image.
@@ -239,7 +239,6 @@ Updates used to be something I did nervously, once a quarter. Now they are routi
 
 It would be dishonest to make this sound effortless. A few things went wrong, and each one taught me something:
 
-* **Filtering HTTPS through Cloudflare Gateway broke some sites** on devices that did not trust Cloudflare's certificate. I turned HTTP inspection off and kept DNS filtering.
 * **The reasoning model returned empty answers** until reasoning was turned off.
 * **The first camera alerts were false alarms** from the monitor itself. That is what led to the automatic case and evidence collection.
 * **One Pi's SSD kept disconnecting** under load because of how its USB adapter talks to the Pi. The monitoring made the pattern visible (restarts, media apps down together), and the digest kept pointing at it until it was fixed.
@@ -251,7 +250,7 @@ Every one of these is in the runbook under "things that did NOT work", so I do n
 
 I want to be careful with the headline. It did not take four days because the AI is magic. It took four days because:
 
-* **The hard part had become cheap.** Reading the API docs for six services, learning SNMP, writing a Home Assistant add-on manifest, getting Web Push signatures right. The agent knows all of it, or reads it in seconds.
+* **The hard part had become cheap.** Reading the API docs for six services, learning network monitoring protocols, writing a Home Assistant add-on manifest, getting Web Push signatures right. The agent knows all of it, or reads it in seconds.
 * **The boring discipline was free.** Tests, preview pages with fake data, a runbook, a written plan before each feature. I never skip these when someone else does the writing.
 * **I stayed the decision maker.** What to watch, what counts as an emergency, what stays private, which model, which risks were acceptable. Those were mine, and the agent kept asking.
 * **The years still counted.** I knew my homelab, I knew what I wanted from it, and I could tell a good suggestion from a bad one. The agent compressed the *building*, not the *knowing*.
@@ -332,7 +331,7 @@ If you want a concrete starting point, this is roughly what I would reach for ag
 
 #### What is next
 
-The history archives are quietly building up. Once there are a few weeks of data, the next step is **traffic patterns**: what does a normal Tuesday evening look like for each device, and which device is behaving unlike itself? After that, DNS level visibility for the house, and eventually a router that can separate the cameras and smart devices onto their own network.
+The history archives are quietly building up. Once there are a few weeks of data, the next step is **traffic patterns**: what does a normal Tuesday evening look like for each device, and which device is behaving unlike itself? After that, deeper visibility into what each device talks to, and better ways to spot when something on the network is not behaving like itself.
 
 A year ago, each of those would have been a project for "some weekend". Now they are a few evenings each, and I am looking forward to them.
 
