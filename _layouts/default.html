@@ -10,7 +10,7 @@
   <meta property="og:url" content="{{site.production_url}}{{page.url}}" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="{{ page.title }} | {{site.name}}" />
-  <meta property="og:image" content="{{ site.production_url }}/{{ page.cover }}" />
+  <meta property="og:image" content="{{ site.production_url }}/{% if page.share_image %}{{ page.share_image }}{% else %}{{ page.cover }}{% endif %}" />
   <meta property="fb:app_id" content="453670432031808" />
   <meta property="locale" content="en_IN" />
   <meta property="locale:alternate" content="en_US" />
